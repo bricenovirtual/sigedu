@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sigedu</title>
+<link rel="shortcut icon" href="https://sigedu.bricenovirtual.com/favicons/favicon.ico">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://sigedu.bricenovirtual.com/css/app.css">
+
+<style>
+body{
+    background-image:url('https://sigedu.bricenovirtual.com/imagenes/fondo_sigedu3.jpeg');
+    background-size:cover;
+    background-repeat:no-repeat;
+}
+</style>
+</head>
+
+<body class="mb-10">
+<div class="font-sans text-gray-900 antialiased">
+
+<!-- FORMULARIO -->
+<div class="min_height_22r flex flex-col sm:justify-center items-center pt-6">
+    <div class="flex flex-col items-center">
+        <img src="https://sigedu.bricenovirtual.com/imagenes/logo.png">
+        <p class="py-2 text-white text-center" style="font-size:x-large;">
+            Sistema de Gestion de Busqueda
+        </p>
+    </div>
+
+    <div class="w-full sm:max-w-md mt-1 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+
+        <div>
+            <label class="block font-medium text-sm text-gray-700">
+                Ingrese su Dni
+            </label>
+            <input id="dni"
+                   class="form-input rounded-md shadow-sm block mt-1 w-full"
+                   type="text"
+                   placeholder="Dni">
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            <button type="button"
+                onclick="consultar()"
+                class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 transition ml-4">
+                Consultar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- RESULTADO (IGUAL AL ORIGINAL) -->
+<div id="bloqueResultado" class="min_height_6r flex flex-col sm:justify-center items-center pt-6" style="display:none;">
+    <div class="w-full sm:max-w-md px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg text-center">
+
+        <h2 class="mx-auto my-3"><b>Resultado...</b></h2>
+
+        <p class="font-black">Nombre:</p>
+        <p>JOSHEP ELIAS ORTEGA YUCRA</p>
+        <br/>
+
+        <p class="font-black">Puntaje en el examen:</p>
+        <p>75.532527</p>
+
+        <p class="font-black">Grupo que le corresponde:</p>
+        <p>GRUPO I01</p>
+
+    </div>
+</div>
+
+</div>
+
+<script>
+function consultar(){
+    const dni = document.getElementById("dni").value.trim();
+    const bloque = document.getElementById("bloqueResultado");
+
+    if(dni === "73276187"){
+        bloque.style.display = "flex";
+    }else{
+        bloque.style.display = "none";
+        alert("DNI no encontrado");
+    }
+}
+</script>
+
+</body>
+</html>
